@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ED1C24">
+<meta name="description" content="Prime rib on a pellet grill or smoker: pull temperatures, carryover, timing, and what to tell customers at the booth.">
+<title>Prime Rib Guide · SmokED Stuff Sales Academy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Same look as the course (index.html): one reading column, the course's colors and type. */
+:root{
+  --paper:#F2F4EF; --card:#FFFFFF; --ink:#2A231E; --muted:#66655C; --line:#D6DACF;
+  --fairway:#2E6A44; --fairway-soft:#E1EDE3; --flag:#C9951F; --flag-soft:#F7ECCF;
+  --bad:#A4402C; --bad-soft:#F6E2DC;
+  --display:"Zilla Slab",Georgia,serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#161915; --card:#1F231E; --ink:#ECEBE3; --muted:#A2A598; --line:#353B33;
+  --fairway:#72BC8C; --fairway-soft:#22352A; --flag:#E2B44A; --flag-soft:#3A3120;
+  --bad:#E68168; --bad-soft:#3D2620; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:24px 64px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px)}
+h2{font-size:clamp(22px,3.6vw,28px);border-bottom:2px solid var(--ink);padding-bottom:8px}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--fairway);font-weight:700}
+a:focus-visible{outline:3px solid var(--fairway);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header.top{display:flex;flex-direction:column;gap:6px}
+header.top p{color:var(--muted);max-width:62ch}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none;align-self:flex-start}
+section{display:flex;flex-direction:column;gap:12px}
+ul,ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:14px;color:var(--muted)}
+.rule{background:var(--flag-soft);border:1px solid var(--flag);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.rule strong{font-family:var(--display);font-size:22px}
+.say{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--fairway);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.say .lbl{color:var(--fairway)}
+.say q{quotes:none;font-size:19px;font-weight:700}
+.say q::before{content:"\201C"}.say q::after{content:"\201D"}
+.why{border:1px dashed var(--muted);border-radius:4px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.why .lbl{color:var(--muted)}
+.why p{font-size:16px}
+.warn{background:var(--bad-soft);border:1px solid var(--bad);border-left:5px solid var(--bad);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.warn .lbl{color:var(--bad)}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td:first-child{font-weight:700}
+td:last-child{font-weight:700;color:var(--fairway)}
+@media (max-width:480px){table{font-size:15px}th,td{padding:8px 5px}}
+tr.hl td{background:var(--fairway-soft)}
+.math{font-family:var(--mono);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{list-style:none;padding:0;gap:14px;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:s}
+.steps>li::before{content:counter(s);font-family:var(--display);font-size:20px;font-weight:700;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.steps>li>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.found{display:flex;flex-wrap:wrap;gap:8px}
+.found span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:15px}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.conf div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.conf b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fairway)}
+@media print{.back{display:none}body{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="back" href="./">← Back to the course</a>
+  <span class="eyebrow">Cook guide · Not part of the scorecard</span>
+  <h1>Prime Rib on a Pellet Grill or Smoker</h1>
+  <p>When to pull it, how long it takes, and what to tell a customer who asks about holiday prime rib. Written for a low-and-slow cook on a pellet grill (a Yoder, for example) with a hot sear at the end.</p>
+</header>
+
+<div class="rule"><span class="lbl">The short answer</span>
+  <strong>For medium-rare, pull it at about 120–125°F inside. It finishes at about 130–135°F after the rest.</strong>
+  <span>Check the thickest part of the roast, away from the bone. Cook to temperature, not to the clock.</span>
+</div>
+
+<section>
+  <h2>Pull temperatures</h2>
+  <p>The roast keeps cooking after it comes off the grill. This is called carryover. For a big roast, it is usually given as 5–10°F. So you pull it a little before your target.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Doneness</th><th>Finished (after rest)</th><th>Pull it at</th></tr></thead>
+    <tbody>
+      <tr><td>Rare</td><td>120–125°F</td><td>about 115–120°F</td></tr>
+      <tr class="hl"><td>Medium-rare</td><td>130–135°F</td><td>about 120–125°F</td></tr>
+      <tr><td>Medium</td><td>135–145°F</td><td>about 130–135°F</td></tr>
+      <tr><td>Medium-well</td><td>145–155°F</td><td>about 140–145°F</td></tr>
+    </tbody>
+  </table></div>
+  <div class="math">Pull = finished − carryover
+
+Medium-rare, pulled at 125°F:
+  125 + 5  = 130°F  low end
+  125 + 10 = 135°F  high end</div>
+  <div class="why"><span class="lbl">Why carryover is smaller low and slow</span>
+    <p>At a 225°F pit, the outside of the roast is not much hotter than the center. There is less stored heat to push inward, so carryover tends to sit at the low end, around 5°F or less. Oven recipes at 350°F or hotter see more. This follows from how heat moves through meat. The exact number for your grill and your roast is something to measure, not assume.</p>
+  </div>
+  <p class="note">Doneness ranges differ by a few degrees from one cookbook or website to the next. Treat this table as a common convention, not a fixed standard.</p>
+</section>
+
+<section>
+  <h2>Food safety</h2>
+  <div class="warn"><span class="lbl">USDA guidance</span>
+    <p>USDA's Food Safety and Inspection Service lists <strong>145°F, then a 3-minute rest</strong> as the safe minimum internal temperature for whole cuts of beef, including roasts.</p>
+  </div>
+  <p>Rare and medium-rare prime rib finish below that. Many people still cook it that way. On a whole, intact roast, bacteria are mostly on the surface, and the surface gets much hotter than the center. If someone wants to follow the official guidance exactly, cook to medium-well.</p>
+  <p class="note">Source: USDA FSIS, "Safe Minimum Internal Temperature Chart," <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">fsis.usda.gov</a>. Anyone cooking for a catered event or competition should also check local health rules.</p>
+</section>
+
+<section>
+  <h2>The cook</h2>
+  <ol class="steps">
+    <li><div><h3>Dry brine the night before</h3>
+      <p>Salt the roast well and leave it uncovered in the fridge overnight. This is the same dry brine you teach at the booth in Hole 2. Bourbon Barrel Smoked Sea Salt works here.</p></div></li>
+    <li><div><h3>Season before it goes on</h3>
+      <p>Add the rest of the seasoning just before cooking. From the steak lineup in Hole 4: Bunker for smoked garlic, salt and pepper, Texas Wedge for a coffee and cocoa crust, or Pitching Wedge for Southwest flavor with chipotle. If you dry brined with salt, go lighter on salted blends.</p></div></li>
+    <li><div><h3>Smoke low</h3>
+      <p>Run the pit at 225–250°F. Use a leave-in probe in the thickest part. Two probes let you cross-check.</p></div></li>
+    <li><div><h3>Sear hot at the end</h3>
+      <p>When the inside is about 10–15°F under your pull temp, turn the pit up as high as it goes, or move the roast to direct heat, to build a crust. Pull at your target.</p></div></li>
+    <li><div><h3>Rest, then slice</h3>
+      <p>Rest 15–30 minutes, loosely tented with foil. Slice against the grain.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>How long it takes</h2>
+  <p>A rough planning number at 225–250°F is <strong>30–40 minutes per pound</strong>. This is a common rule of thumb, not a figure from one authority. Bone-in roasts, pit swings, and the weather all change it.</p>
+  <div class="math">10 lb roast:
+  10 × 30 = 300 min = 5 h
+  10 × 40 = 400 min ≈ 6 h 40 min
+
+Plan to finish about 1 hour early. The rest absorbs the slack.</div>
+</section>
+
+<section>
+  <h2>At the booth</h2>
+  <p>Prime rib questions come up a lot around the holidays. Use the same steps as always: listen, recommend, teach something free.</p>
+  <div class="say"><span class="lbl">If they ask what to put on it</span><q>For prime rib, I'd start with Bunker. If you want a darker crust, Texas Wedge has coffee and cocoa in it.</q></div>
+  <div class="say"><span class="lbl">Teach this</span><q>Salt it the night before and leave it uncovered in the fridge. Then pull it around 125 for medium-rare. It keeps cooking while it rests.</q></div>
+  <div class="why"><span class="lbl">Why it works</span>
+    <p>A pull temperature is a tip they can use on the day. Like the dry brine, it makes you the person who helped their holiday dinner turn out right.</p>
+  </div>
+  <div class="found"><span>Keep it true: give temperatures as a guide, not a promise</span><span>Don't make health or safety claims beyond the USDA line above</span></div>
+</section>
+
+<section>
+  <h2>How sure is this?</h2>
+  <div class="conf">
+    <div><b>High</b><span>USDA's 145°F plus 3-minute rest for whole beef cuts. Pulling below the target to allow for carryover.</span></div>
+    <div><b>Moderate</b><span>The exact doneness ranges. Sources differ by a few degrees.</span></div>
+    <div><b>Low to moderate</b><span>Minutes per pound and the exact carryover on a given grill. Measure your own cooks.</span></div>
+  </div>
+</section>
+
+<a class="back" href="./">← Back to the course</a>
+</div>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+</script>
+</body>
+</html>
