@@ -1,5 +1,6 @@
-// Offline support. CACHE changes on every build so phones pick up updates.
-const CACHE = "ssa-20261218234500";
+// Offline support. Change CACHE whenever any file changes so installed phones pick up the update.
+// Add every new page to SHELL so it works offline. See README.md.
+const CACHE = "ssa-20261218240000";
 const SHELL = ["./", "./index.html", "./cook-guides.html", "./prime-rib.html", "./brisket.html", "./pork-butt.html", "./pork-ribs.html", "./chicken.html", "./guides.css", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
