@@ -71,3 +71,5 @@ tr.hl td{background:var(--fairway-soft)}
 .card dd{margin:0}
 @media (max-width:480px){.card dl{grid-template-columns:1fr}.card dt{padding-top:6px}}
 .more{font-size:16px}
+table.stages td:last-child{font-weight:400;color:var(--ink)}
+table.stages td:nth-child(2){font-weight:700;color:var(--fairway)}
